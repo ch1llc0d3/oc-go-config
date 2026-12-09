@@ -776,7 +776,6 @@
     <div class="badge-row">
       <span class="badge badge-agents">13 Agents</span>
       <span class="badge badge-models">8 Models</span>
-      <span class="badge badge-free">9 Free Fallbacks</span>
     </div>
   </div>
 
@@ -784,7 +783,6 @@
   <div class="tabs">
     <button class="tab active" data-tab="agents">Agents</button>
     <button class="tab" data-tab="costs">Cost Analysis</button>
-    <button class="tab" data-tab="fallbacks">Free Fallbacks</button>
     <button class="tab" data-tab="principles">Design</button>
     <button class="tab" data-tab="setup">Setup</button>
   </div>
@@ -810,31 +808,6 @@
             </tr>
           </thead>
           <tbody></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <!-- Fallbacks Tab -->
-  <div class="tab-content" id="fallbacks">
-    <section>
-      <h2>Free Fallback Models</h2>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">
-        When paid tokens run out, swap to these free alternatives in your config.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Agent(s)</th><th>Free Model</th><th>Config ID</th></tr></thead>
-          <tbody id="fallback-table"></tbody>
-        </table>
-      </div>
-    </section>
-    <section style="margin-top:2rem">
-      <h2>All Free Models Available</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Model</th><th>ID</th><th>Features</th></tr></thead>
-          <tbody id="all-free-table"></tbody>
         </table>
       </div>
     </section>
@@ -914,40 +887,19 @@ function toggleTheme() {
 // DATA
 // ============================================
 const agents = [
-  { name: "build", mode: "primary", model: "claude-sonnet-5-5", role: "Orchestrates full-stack and cloud tasks, delegates to specialists", input: 2.00, output: 10.00, cacheRead: 0.20, temp: 0.15, perms: { edit: "allow", bash: "limited" } },
-  { name: "plan", mode: "primary", model: "gemini-4-argon", role: "Task decomposition, risk analysis, pre-implementation review", input: 2.00, output: 10.00, cacheRead: 0.10, temp: 0.05, perms: { edit: "deny", bash: "read-only" } },
-  { name: "frontend", mode: "subagent", model: "kimi-k2.7-code", role: "React, Next.js, CSS, accessibility, components, visual-to-code", input: 0.95, output: 4.00, cacheRead: 0.19, temp: 0.25, perms: { edit: "allow", bash: "read + test" } },
-  { name: "backend", mode: "subagent", model: "deepseek-v4-pro", role: "APIs, services, data models, auth flows, business logic", input: 1.74, output: 3.48, cacheRead: 0.145, temp: 0.12, perms: { edit: "allow", bash: "read + test" } },
-  { name: "cloud", mode: "subagent", model: "glm-5.3", role: "Cloud, CDK, Terraform, Docker, CI/CD, networking, deployment", input: 1.40, output: 4.40, cacheRead: 0.26, temp: 0.05, perms: { edit: "ask", bash: "read + plan only" } },
-  { name: "security", mode: "subagent", model: "glm-5.3", role: "Secrets, IAM, auth, encryption, dependency risk, threat modeling", input: 1.40, output: 4.40, cacheRead: 0.26, temp: 0.03, perms: { edit: "deny", bash: "read + audit" } },
-  { name: "architect", mode: "subagent", model: "qwen3.6-plus", role: "Module boundaries, data flow, layering, coupling, tradeoffs", input: 0.50, output: 3.00, cacheRead: 0.05, temp: 0.05, perms: { edit: "deny", bash: "read-only" } },
+  { name: "build", mode: "primary", model: "deepseek-v4-pro", role: "Orchestrates full-stack and cloud tasks, delegates to specialists", input: 0.66, output: 1.98, cacheRead: 0.022, temp: 0.15, perms: { edit: "allow", bash: "limited" } },
+  { name: "plan", mode: "primary", model: "glm-5.4", role: "Task decomposition, risk analysis, pre-implementation review", input: 1.40, output: 4.40, cacheRead: 0.26, temp: 0.05, perms: { edit: "deny", bash: "read-only" } },
+  { name: "frontend", mode: "subagent", model: "qwen3.7-plus", role: "React, Next.js, CSS, accessibility, components, visual-to-code", input: 0.40, output: 1.60, cacheRead: 0.04, temp: 0.25, perms: { edit: "allow", bash: "read + test" } },
+  { name: "backend", mode: "subagent", model: "deepseek-v4-pro", role: "APIs, services, data models, auth flows, business logic", input: 0.66, output: 1.98, cacheRead: 0.022, temp: 0.12, perms: { edit: "allow", bash: "read + test" } },
+  { name: "cloud", mode: "subagent", model: "glm-5.4", role: "Cloud, CDK, Terraform, Docker, CI/CD, networking, deployment", input: 1.40, output: 4.40, cacheRead: 0.26, temp: 0.05, perms: { edit: "ask", bash: "read + plan only" } },
+  { name: "security", mode: "subagent", model: "glm-5.4", role: "Secrets, IAM, auth, encryption, dependency risk, threat modeling", input: 1.40, output: 4.40, cacheRead: 0.26, temp: 0.03, perms: { edit: "deny", bash: "read + audit" } },
+  { name: "architect", mode: "subagent", model: "qwen3.7-plus", role: "Module boundaries, data flow, layering, coupling, tradeoffs", input: 0.40, output: 1.60, cacheRead: 0.04, temp: 0.05, perms: { edit: "deny", bash: "read-only" } },
   { name: "vision", mode: "subagent", model: "claude-haiku-5-5", role: "Screenshot analysis, visual QA, UI inspection, image debugging", input: 0.10, output: 0.50, cacheRead: 0.01, temp: 0.15, perms: { edit: "deny", bash: "deny" } },
   { name: "qa", mode: "subagent", model: "minimax-m3", role: "Regression analysis, edge cases, test strategy, release risk", input: 0.30, output: 1.20, cacheRead: 0.06, temp: 0.05, perms: { edit: "deny", bash: "read-only" } },
   { name: "explore", mode: "subagent", model: "qwen3.8-flash", role: "Read-only repo search, dependency tracing, convention lookup", input: 0.15, output: 0.47, cacheRead: 0.016, temp: 0.1, perms: { edit: "deny", bash: "read-only" } },
   { name: "general", mode: "subagent", model: "qwen3.8-flash", role: "Summaries, synthesis, comparisons, medium-complexity support", input: 0.15, output: 0.47, cacheRead: 0.016, temp: 0.15, perms: { edit: "deny", bash: "read-only" } },
-  { name: "refiner", mode: "subagent", model: "minimax-m3", role: "Small refactors, naming, formatting, cleanup, doc polish", input: 0.30, output: 1.20, cacheRead: 0.06, temp: 0.15, perms: { edit: "allow", bash: "read + test" } },
-  { name: "documenter", mode: "subagent", model: "qwen3.6-plus", role: "Setup notes, API refs, runbooks, changelogs, migration notes", input: 0.50, output: 3.00, cacheRead: 0.05, temp: 0.15, perms: { edit: "ask", bash: "read-only" } }
-];
-
-const fallbacks = [
-  { agents: "build, general", model: "Beam", id: "beam-free" },
-  { agents: "explore, cloud, security", model: "GLM-5.3-Flash", id: "glm-5.3-flash-free" },
-  { agents: "frontend, backend", model: "DeepSeek V4.1 Flash", id: "deepseek-v4.1-flash-free" },
-  { agents: "vision", model: "Nemotron 3.5 Super VL", id: "nemotron-3.5-super-vl-free" },
-  { agents: "qa, refiner, documenter", model: "MiMo-V2.6-Flash", id: "mimo-v2.6-flash-free" },
-  { agents: "plan, architect", model: "Big Pickle", id: "big-pickle" }
-];
-
-const allFree = [
-  { name: "Beam", id: "beam-free", features: "General coding" },
-  { name: "Big Pickle", id: "big-pickle", features: "General coding, caching" },
-  { name: "DeepSeek V4.1 Flash", id: "deepseek-v4.1-flash-free", features: "Coding, vision" },
-  { name: "Flint 40B", id: "flint-40b-free", features: "General coding" },
-  { name: "GLM-5.3-Flash", id: "glm-5.3-flash-free", features: "Coding, streaming" },
-  { name: "Jev 1.13", id: "jev-1.13-free", features: "Vision, structured" },
-  { name: "MiMo-V2.6-Flash", id: "mimo-v2.6-flash-free", features: "Coding, streaming, audio" },
-  { name: "Nemotron 3.5 Lightning", id: "nemotron-3.5-lightning-free", features: "General coding" },
-  { name: "Nemotron 3.5 Super VL", id: "nemotron-3.5-super-vl-free", features: "Coding, vision" }
+  { name: "refiner", mode: "subagent", model: "minimax-m3.1-flash", role: "Small refactors, naming, formatting, cleanup, doc polish", input: 0.15, output: 0.60, cacheRead: 0.015, temp: 0.15, perms: { edit: "allow", bash: "read + test" } },
+  { name: "documenter", mode: "subagent", model: "mimo-v2.6-pro", role: "Setup notes, API refs, runbooks, changelogs, migration notes", input: 0.435, output: 0.87, cacheRead: 0.003625, temp: 0.15, perms: { edit: "ask", bash: "read-only" } }
 ];
 
 const principles = [
@@ -1279,12 +1231,6 @@ sorted.forEach(a => {
   r.innerHTML = `<td><strong>${a.name}</strong></td><td><code>${a.model}</code></td><td>$${a.input.toFixed(2)}</td><td>$${a.output.toFixed(2)}</td><td>$${a.cacheRead.toFixed(3)}</td><td><span class="meta-value cost-${t}">${tierLabel(a.output)}</span></td>`;
   costTb.appendChild(r);
 });
-
-const fTb = document.getElementById("fallback-table");
-fallbacks.forEach(f => { const r = document.createElement("tr"); r.innerHTML = `<td>${f.agents}</td><td>${f.model}</td><td><code>${f.id}</code></td>`; fTb.appendChild(r); });
-
-const frTb = document.getElementById("all-free-table");
-allFree.forEach(f => { const r = document.createElement("tr"); r.innerHTML = `<td>${f.name}</td><td><code>${f.id}</code></td><td>${f.features}</td>`; frTb.appendChild(r); });
 
 const pG = document.getElementById("principles-grid");
 principles.forEach(p => { const c = document.createElement("div"); c.className = "principle"; c.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p>`; pG.appendChild(c); });
