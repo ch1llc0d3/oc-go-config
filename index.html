@@ -710,6 +710,34 @@
       transform: scale(1.1);
     }
 
+    /* Language toggle */
+    .lang-toggle {
+      position: fixed;
+      top: 3.5rem;
+      right: 1rem;
+      z-index: 1000;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .header { padding: 3rem 0 2rem; }
@@ -725,6 +753,7 @@
       .tab { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
       .cost-bar-label { width: 60px; font-size: 0.72rem; }
       .theme-toggle { top: 0.5rem; right: 0.5rem; width: 36px; height: 36px; font-size: 1rem; }
+      .lang-toggle { top: 3rem; right: 0.5rem; width: 36px; height: 36px; font-size: 0.68rem; }
     }
 
     @media (max-width: 480px) {
@@ -745,6 +774,7 @@
 <body>
 
 <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">☀️</button>
+<button class="lang-toggle" onclick="toggleLang()" title="Cambiar a español" aria-label="Cambiar a español">ES</button>
 
 <canvas id="fairy-canvas"></canvas>
 
@@ -752,7 +782,7 @@
 
   <div class="header">
     <div class="header-logo">
-      <div class="header-legend">The Legend of</div>
+      <div class="header-legend" data-i18n="legend">The Legend of</div>
       <h1>OpenCode</h1>
       <div class="header-subtitle-row">
         <svg class="triforce-left" width="56" height="50" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -769,22 +799,22 @@
             <polygon points="18,24 36,54 0,54" fill="url(#triGrad)" opacity="0.65"/>
           </g>
         </svg>
-        <div class="header-subtitle">Agents of AI</div>
+        <div class="header-subtitle" data-i18n="subtitle">Agents of AI</div>
       </div>
     </div>
-    <p>A multi-agent configuration for full-stack and cloud engineering work with OpenCode CLI.</p>
+    <p data-i18n="headerDesc">A multi-agent configuration for full-stack and cloud engineering work with OpenCode CLI.</p>
     <div class="badge-row">
-      <span class="badge badge-agents">13 Agents</span>
-      <span class="badge badge-models">8 Models</span>
+      <span class="badge badge-agents" data-i18n="badgeAgents">13 Agents</span>
+      <span class="badge badge-models" data-i18n="badgeModels">8 Models</span>
     </div>
   </div>
 
   <!-- Tabs -->
   <div class="tabs">
-    <button class="tab active" data-tab="agents">Agents</button>
-    <button class="tab" data-tab="costs">Cost Analysis</button>
-    <button class="tab" data-tab="principles">Design</button>
-    <button class="tab" data-tab="setup">Setup</button>
+    <button class="tab active" data-tab="agents" data-i18n="tabAgents">Agents</button>
+    <button class="tab" data-tab="costs" data-i18n="tabCosts">Cost Analysis</button>
+    <button class="tab" data-tab="principles" data-i18n="tabDesign">Design</button>
+    <button class="tab" data-tab="setup" data-i18n="tabSetup">Setup</button>
   </div>
 
   <!-- Agents Tab -->
@@ -795,16 +825,16 @@
   <!-- Cost Analysis Tab -->
   <div class="tab-content" id="costs">
     <section>
-      <h2>Cost per 1M Tokens (Output)</h2>
+      <h2 data-i18n="costPerM">Cost per 1M Tokens (Output)</h2>
       <div id="cost-bars"></div>
     </section>
     <section style="margin-top:2rem">
-      <h2>Cost Breakdown</h2>
+      <h2 data-i18n="costBreakdown">Cost Breakdown</h2>
       <div class="table-wrap">
         <table id="cost-table">
           <thead>
             <tr>
-              <th>Agent</th><th>Model</th><th>Input</th><th>Output</th><th>Cache Read</th><th>Tier</th>
+              <th data-i18n="thAgent">Agent</th><th data-i18n="thModel">Model</th><th data-i18n="thInput">Input</th><th data-i18n="thOutput">Output</th><th data-i18n="thCacheRead">Cache Read</th><th data-i18n="thTier">Tier</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -816,7 +846,7 @@
   <!-- Principles Tab -->
   <div class="tab-content" id="principles">
     <section>
-      <h2>Design Principles</h2>
+      <h2 data-i18n="designPrinciples">Design Principles</h2>
       <div class="principles" id="principles-grid"></div>
     </section>
   </div>
@@ -824,13 +854,13 @@
   <!-- Setup Tab -->
   <div class="tab-content" id="setup">
     <section>
-      <h2>Installation</h2>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">
+      <h2 data-i18n="installation">Installation</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;" data-i18n-html="setupPath">
         Place <code style="color:var(--accent)">opencode.json</code> in your OpenCode config directory:
       </p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>OS</th><th>Path</th></tr></thead>
+          <thead><tr><th data-i18n="thOS">OS</th><th data-i18n="thPath">Path</th></tr></thead>
           <tbody>
             <tr><td>Linux</td><td><code>~/.config/opencode/opencode.json</code></td></tr>
             <tr><td>MacOS</td><td><code>~/.config/opencode/opencode.json</code></td></tr>
@@ -840,22 +870,22 @@
       </div>
     </section>
     <section>
-      <h2>Quick Start</h2>
+      <h2 data-i18n="quickStart">Quick Start</h2>
       <div class="config-block">
-        <button class="copy-btn" onclick="copySnippet(this, 'snippet-clone')">Copy</button>
+        <button class="copy-btn" onclick="copySnippet(this, 'snippet-clone')" data-i18n="copyBtn">Copy</button>
         <pre id="snippet-clone">git clone https://github.com/&lt;your-user&gt;/opencode-multi-agent.git
 cp opencode-multi-agent/opencode.json ~/.config/opencode/opencode.json
 opencode</pre>
       </div>
       <div class="config-block" style="margin-top:1rem">
-        <button class="copy-btn" onclick="copySnippet(this, 'snippet-plan')">Copy</button>
-        <pre id="snippet-plan"># Use planning mode only
+        <button class="copy-btn" onclick="copySnippet(this, 'snippet-plan')" data-i18n="copyBtn">Copy</button>
+        <pre id="snippet-plan" data-i18n-html="snippetPlan"># Use planning mode only
 opencode --agent plan</pre>
       </div>
     </section>
   </div>
 
-  <div class="footer">
+  <div class="footer" data-i18n-html="footer">
     Built for <a href="https://opencode.ai">OpenCode</a> CLI
   </div>
 
@@ -882,6 +912,195 @@ function toggleTheme() {
     if (btn) btn.textContent = saved === 'light' ? '🌙' : '☀️';
   }
 })();
+
+// ============================================
+// I18N - Internationalization
+// ============================================
+const i18n = {
+  en: {
+    docTitle: "The Legend of OpenCode - Agents of AI",
+    legend: "The Legend of",
+    subtitle: "Agents of AI",
+    headerDesc: "A multi-agent configuration for full-stack and cloud engineering work with OpenCode CLI.",
+    badgeAgents: "13 Agents",
+    badgeModels: "8 Models",
+    tabAgents: "Agents",
+    tabCosts: "Cost Analysis",
+    tabDesign: "Design",
+    tabSetup: "Setup",
+    costPerM: "Cost per 1M Tokens (Output)",
+    costBreakdown: "Cost Breakdown",
+    thAgent: "Agent",
+    thModel: "Model",
+    thInput: "Input",
+    thOutput: "Output",
+    thCacheRead: "Cache Read",
+    thTier: "Tier",
+    designPrinciples: "Design Principles",
+    installation: "Installation",
+    setupPath: 'Place <code style="color:var(--accent)">opencode.json</code> in your OpenCode config directory:',
+    thOS: "OS",
+    thPath: "Path",
+    quickStart: "Quick Start",
+    copyBtn: "Copy",
+    copy: "Copy",
+    copied: "Copied!",
+    footer: 'Built for <a href="https://opencode.ai">OpenCode</a> CLI',
+    snippetPlan: "# Use planning mode only\nopencode --agent plan",
+    themeToggleTitle: "Toggle light/dark mode",
+    themeToggleAria: "Toggle theme",
+    mode_primary: "primary",
+    mode_subagent: "subagent",
+    meta_model: "Model",
+    meta_cost: "Cost",
+    meta_temp: "Temp",
+    perm_edit: "edit:",
+    perm_bash: "bash:",
+    tier_free: "Free",
+    tier_budget: "Budget",
+    tier_mid: "Mid",
+    tier_premium: "Premium",
+    principle_0_title: "Specialist-first",
+    principle_0_desc: "The primary agent must use a domain specialist when one exists. Falling back to general for a covered domain is not allowed.",
+    principle_1_title: "Read before write",
+    principle_1_desc: "Plan, explore, architect, QA, and security agents are read-only by default. Review happens before implementation.",
+    principle_2_title: "Conservative cloud",
+    principle_2_desc: "Destructive cloud commands (deploy, apply, destroy) are denied. Infrastructure mutations require confirmation.",
+    principle_3_title: "Minimal changes",
+    principle_3_desc: "All agents prefer targeted edits over speculative rewrites. Preserve existing architecture and conventions.",
+    roles: {
+      build: "Orchestrates full-stack and cloud tasks, delegates to specialists",
+      plan: "Task decomposition, risk analysis, pre-implementation review",
+      frontend: "React, Next.js, CSS, accessibility, components, visual-to-code",
+      backend: "APIs, services, data models, auth flows, business logic",
+      cloud: "Cloud, CDK, Terraform, Docker, CI/CD, networking, deployment",
+      security: "Secrets, IAM, auth, encryption, dependency risk, threat modeling",
+      architect: "Module boundaries, data flow, layering, coupling, tradeoffs",
+      vision: "Screenshot analysis, visual QA, UI inspection, image debugging",
+      qa: "Regression analysis, edge cases, test strategy, release risk",
+      explore: "Read-only repo search, dependency tracing, convention lookup",
+      general: "Summaries, synthesis, comparisons, medium-complexity support",
+      refiner: "Small refactors, naming, formatting, cleanup, doc polish",
+      documenter: "Setup notes, API refs, runbooks, changelogs, migration notes"
+    }
+  },
+  es: {
+    docTitle: "La Leyenda de OpenCode - Agentes de IA",
+    legend: "La Leyenda de",
+    subtitle: "Agentes de IA",
+    headerDesc: "Una configuración multiagente para trabajo de ingeniería full-stack y en la nube con OpenCode CLI.",
+    badgeAgents: "13 Agentes",
+    badgeModels: "8 Modelos",
+    tabAgents: "Agentes",
+    tabCosts: "Análisis de Costos",
+    tabDesign: "Diseño",
+    tabSetup: "Configuración",
+    costPerM: "Costo por 1M de Tokens (Salida)",
+    costBreakdown: "Desglose de Costos",
+    thAgent: "Agente",
+    thModel: "Modelo",
+    thInput: "Entrada",
+    thOutput: "Salida",
+    thCacheRead: "Lectura de Caché",
+    thTier: "Nivel",
+    designPrinciples: "Principios de Diseño",
+    installation: "Instalación",
+    setupPath: 'Coloca <code style="color:var(--accent)">opencode.json</code> en el directorio de configuración de OpenCode:',
+    thOS: "SO",
+    thPath: "Ruta",
+    quickStart: "Inicio Rápido",
+    copyBtn: "Copiar",
+    copy: "Copiar",
+    copied: "¡Copiado!",
+    footer: 'Hecho para <a href="https://opencode.ai">OpenCode</a> CLI',
+    snippetPlan: "# Usar solo el modo de planificación\nopencode --agent plan",
+    themeToggleTitle: "Alternar modo claro/oscuro",
+    themeToggleAria: "Alternar tema",
+    mode_primary: "principal",
+    mode_subagent: "subagente",
+    meta_model: "Modelo",
+    meta_cost: "Costo",
+    meta_temp: "Temp",
+    perm_edit: "editar:",
+    perm_bash: "bash:",
+    tier_free: "Gratis",
+    tier_budget: "Económico",
+    tier_mid: "Medio",
+    tier_premium: "Premium",
+    principle_0_title: "Primero el especialista",
+    principle_0_desc: "El agente principal debe usar un especialista de dominio cuando exista uno. Recurrir a general para un dominio cubierto no está permitido.",
+    principle_1_title: "Leer antes de escribir",
+    principle_1_desc: "Los agentes plan, explore, architect, QA y security son de solo lectura por defecto. La revisión ocurre antes de la implementación.",
+    principle_2_title: "Nube conservadora",
+    principle_2_desc: "Los comandos destructivos en la nube (deploy, apply, destroy) están denegados. Las mutaciones de infraestructura requieren confirmación.",
+    principle_3_title: "Cambios mínimos",
+    principle_3_desc: "Todos los agentes prefieren ediciones dirigidas sobre reescrituras especulativas. Preserva la arquitectura y convenciones existentes.",
+    roles: {
+      build: "Orquesta tareas full-stack y en la nube, delega a especialistas",
+      plan: "Descomposición de tareas, análisis de riesgos, revisión previa a la implementación",
+      frontend: "React, Next.js, CSS, accesibilidad, componentes, visual-a-código",
+      backend: "APIs, servicios, modelos de datos, flujos de autenticación, lógica de negocio",
+      cloud: "Nube, CDK, Terraform, Docker, CI/CD, redes, despliegue",
+      security: "Secretos, IAM, autenticación, cifrado, riesgo de dependencias, modelado de amenazas",
+      architect: "Límites de módulos, flujo de datos, capas, acoplamiento, compensaciones",
+      vision: "Análisis de capturas, QA visual, inspección de UI, depuración de imágenes",
+      qa: "Análisis de regresiones, casos límite, estrategia de pruebas, riesgo de lanzamiento",
+      explore: "Búsqueda de repositorios de solo lectura, rastreo de dependencias, consulta de convenciones",
+      general: "Resúmenes, síntesis, comparaciones, soporte de complejidad media",
+      refiner: "Refactorizaciones pequeñas, nomenclatura, formato, limpieza, pulido de documentación",
+      documenter: "Notas de configuración, referencias de API, runbooks, changelogs, notas de migración"
+    }
+  }
+};
+
+let currentLang = 'en';
+
+function t(key) {
+  return i18n[currentLang][key] ?? i18n.en[key] ?? key;
+}
+
+function applyStatic() {
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  var themeBtn = document.querySelector('.theme-toggle');
+  if (themeBtn) {
+    themeBtn.title = t('themeToggleTitle');
+    themeBtn.setAttribute('aria-label', t('themeToggleAria'));
+  }
+}
+
+function setLang(lang) {
+  if (lang !== 'en' && lang !== 'es') lang = 'en';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = t('docTitle');
+  localStorage.setItem('lang', lang);
+  var langBtn = document.querySelector('.lang-toggle');
+  if (langBtn) {
+    if (lang === 'en') {
+      langBtn.textContent = 'ES';
+      langBtn.title = 'Cambiar a español';
+      langBtn.setAttribute('aria-label', 'Cambiar a español');
+    } else {
+      langBtn.textContent = 'EN';
+      langBtn.title = 'Switch to English';
+      langBtn.setAttribute('aria-label', 'Switch to English');
+    }
+  }
+  applyStatic();
+  renderAgents();
+  renderCostBars();
+  renderCostTable();
+  renderPrinciples();
+}
+
+function toggleLang() {
+  setLang(currentLang === 'en' ? 'es' : 'en');
+}
 
 // ============================================
 // DATA
@@ -913,7 +1132,7 @@ const principles = [
 // RENDER
 // ============================================
 function costTier(o) { return o <= 0 ? "free" : o <= 1.5 ? "low" : o <= 5 ? "mid" : "high"; }
-function tierLabel(o) { return o <= 0 ? "Free" : o <= 1.5 ? "Budget" : o <= 5 ? "Mid" : "Premium"; }
+function tierLabel(o) { return o <= 0 ? t('tier_free') : o <= 1.5 ? t('tier_budget') : o <= 5 ? t('tier_mid') : t('tier_premium'); }
 
 // OoT-inspired SVG sprites
 function agentSprite(name) {
@@ -1187,53 +1406,71 @@ function agentSprite(name) {
   return s[name] || "";
 }
 
-const grid = document.getElementById("agent-grid");
-agents.forEach(a => {
-  const t = costTier(a.output), card = document.createElement("div");
-  card.className = "agent-card";
-  card.innerHTML = `
-    <div class="agent-card-top">
-      <div class="agent-sprite">${agentSprite(a.name)}</div>
-      <div style="flex:1">
-        <div class="agent-card-header">
-          <span class="agent-name">${a.name}</span>
-          <span class="agent-mode mode-${a.mode}">${a.mode}</span>
+function renderAgents() {
+  const grid = document.getElementById("agent-grid");
+  grid.innerHTML = "";
+  agents.forEach(a => {
+    const tier = costTier(a.output), card = document.createElement("div");
+    card.className = "agent-card";
+    const role = i18n[currentLang].roles[a.name] || a.role;
+    card.innerHTML = `
+      <div class="agent-card-top">
+        <div class="agent-sprite">${agentSprite(a.name)}</div>
+        <div style="flex:1">
+          <div class="agent-card-header">
+            <span class="agent-name">${a.name}</span>
+            <span class="agent-mode mode-${a.mode}">${t('mode_' + a.mode)}</span>
+          </div>
+          <div class="agent-role">${role}</div>
         </div>
-        <div class="agent-role">${a.role}</div>
       </div>
-    </div>
-    <div class="agent-meta">
-      <div class="meta-item"><span class="meta-label">Model</span><span class="meta-value">${a.model}</span></div>
-      <div class="meta-item"><span class="meta-label">Cost</span><span class="meta-value cost-${t}">$${a.input} / $${a.output}</span></div>
-      <div class="meta-item"><span class="meta-label">Temp</span><span class="meta-value">${a.temp}</span></div>
-    </div>
-    <div class="perms">
-      <span class="perm-tag perm-${a.perms.edit === 'allow' ? 'allow' : a.perms.edit === 'ask' ? 'ask' : 'deny'}">edit: ${a.perms.edit}</span>
-      <span class="perm-tag ${a.perms.bash === 'deny' ? 'perm-deny' : 'perm-allow'}">bash: ${a.perms.bash}</span>
-    </div>`;
-  grid.appendChild(card);
-});
+      <div class="agent-meta">
+        <div class="meta-item"><span class="meta-label">${t('meta_model')}</span><span class="meta-value">${a.model}</span></div>
+        <div class="meta-item"><span class="meta-label">${t('meta_cost')}</span><span class="meta-value cost-${tier}">$${a.input} / $${a.output}</span></div>
+        <div class="meta-item"><span class="meta-label">${t('meta_temp')}</span><span class="meta-value">${a.temp}</span></div>
+      </div>
+      <div class="perms">
+        <span class="perm-tag perm-${a.perms.edit === 'allow' ? 'allow' : a.perms.edit === 'ask' ? 'ask' : 'deny'}">${t('perm_edit')} ${a.perms.edit}</span>
+        <span class="perm-tag ${a.perms.bash === 'deny' ? 'perm-deny' : 'perm-allow'}">${t('perm_bash')} ${a.perms.bash}</span>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
 
-const maxOut = Math.max(...agents.map(a => a.output));
-const costBars = document.getElementById("cost-bars");
-const sorted = [...agents].sort((a, b) => b.output - a.output);
-sorted.forEach(a => {
-  const pct = (a.output / maxOut) * 100, t = costTier(a.output);
-  const fc = t === "high" ? "fill-premium" : t === "mid" ? "fill-mid" : t === "low" ? "fill-budget" : "fill-free";
-  const bar = document.createElement("div"); bar.className = "cost-bar";
-  bar.innerHTML = `<div class="cost-bar-label">${a.name}</div><div class="cost-bar-track"><div class="cost-bar-fill ${fc}" style="width:${Math.max(pct,8)}%">$${a.output}</div></div>`;
-  costBars.appendChild(bar);
-});
+function renderCostBars() {
+  const maxOut = Math.max(...agents.map(a => a.output));
+  const costBars = document.getElementById("cost-bars");
+  costBars.innerHTML = "";
+  const sorted = [...agents].sort((a, b) => b.output - a.output);
+  sorted.forEach(a => {
+    const pct = (a.output / maxOut) * 100, tier = costTier(a.output);
+    const fc = tier === "high" ? "fill-premium" : tier === "mid" ? "fill-mid" : tier === "low" ? "fill-budget" : "fill-free";
+    const bar = document.createElement("div"); bar.className = "cost-bar";
+    bar.innerHTML = `<div class="cost-bar-label">${a.name}</div><div class="cost-bar-track"><div class="cost-bar-fill ${fc}" style="width:${Math.max(pct,8)}%">$${a.output}</div></div>`;
+    costBars.appendChild(bar);
+  });
+}
 
-const costTb = document.querySelector("#cost-table tbody");
-sorted.forEach(a => {
-  const t = costTier(a.output), r = document.createElement("tr");
-  r.innerHTML = `<td><strong>${a.name}</strong></td><td><code>${a.model}</code></td><td>$${a.input.toFixed(2)}</td><td>$${a.output.toFixed(2)}</td><td>$${a.cacheRead.toFixed(3)}</td><td><span class="meta-value cost-${t}">${tierLabel(a.output)}</span></td>`;
-  costTb.appendChild(r);
-});
+function renderCostTable() {
+  const costTb = document.querySelector("#cost-table tbody");
+  costTb.innerHTML = "";
+  const sorted = [...agents].sort((a, b) => b.output - a.output);
+  sorted.forEach(a => {
+    const tier = costTier(a.output), r = document.createElement("tr");
+    r.innerHTML = `<td><strong>${a.name}</strong></td><td><code>${a.model}</code></td><td>$${a.input.toFixed(2)}</td><td>$${a.output.toFixed(2)}</td><td>$${a.cacheRead.toFixed(3)}</td><td><span class="meta-value cost-${tier}">${tierLabel(a.output)}</span></td>`;
+    costTb.appendChild(r);
+  });
+}
 
-const pG = document.getElementById("principles-grid");
-principles.forEach(p => { const c = document.createElement("div"); c.className = "principle"; c.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p>`; pG.appendChild(c); });
+function renderPrinciples() {
+  const pG = document.getElementById("principles-grid");
+  pG.innerHTML = "";
+  principles.forEach((p, i) => {
+    const c = document.createElement("div"); c.className = "principle";
+    c.innerHTML = `<h3>${t('principle_' + i + '_title')}</h3><p>${t('principle_' + i + '_desc')}</p>`;
+    pG.appendChild(c);
+  });
+}
 
 // Tabs
 document.querySelectorAll(".tab").forEach(tab => {
@@ -1247,10 +1484,18 @@ document.querySelectorAll(".tab").forEach(tab => {
 
 function copySnippet(btn, id) {
   navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
-    btn.textContent = "Copied!"; btn.classList.add("copied");
-    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+    btn.textContent = t('copied'); btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = t('copy'); btn.classList.remove("copied"); }, 2000);
   });
 }
+
+// ============================================
+// INIT LANG
+// ============================================
+(function initLang() {
+  const saved = localStorage.getItem('lang');
+  setLang(saved === 'es' ? 'es' : 'en');
+})();
 
 // ============================================
 // NAVI FAIRY TRAIL (canvas)
